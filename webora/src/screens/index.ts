@@ -11,3 +11,4 @@ export { VerifyEmailScreen } from './VerifyEmailScreen';
 export { AnalysisScreen } from './AnalysisScreen';
 export { DomainAwarenessScreen } from './DomainAwarenessScreen';
 export { LearningCenterScreen } from './LearningCenterScreen';
+export { SimulatorScreen } from './SimulatorScreen';

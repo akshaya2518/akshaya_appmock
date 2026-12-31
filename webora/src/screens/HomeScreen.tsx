@@ -208,10 +208,16 @@ export function HomeScreen() {
       <AppText variant="h3">Learning Resources</AppText>
       <View style={styles.list}>
         <Card
+          title="Website Awareness Simulator"
+          subtitle="Practice spotting safe vs. suspicious fictional URLs"
+          icon="game-controller-outline"
+          variant="accent"
+          onPress={() => navigation.navigate('Simulator')}
+        />
+        <Card
           title="Cybersecurity Learning Center"
           subtitle="7 lessons: phishing, scams, banking fraud & more"
           icon="school-outline"
-          variant="accent"
           onPress={() => navigation.navigate('LearningCenter')}
         />
         <Card

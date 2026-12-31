@@ -6,6 +6,7 @@ import {
   DetailsScreen,
   DomainAwarenessScreen,
   LearningCenterScreen,
+  SimulatorScreen,
 } from '../screens';
 import { useTheme } from '../theme';
 import type { RootStackParamList } from '../types/navigation';
@@ -68,6 +69,11 @@ export function RootNavigator() {
           name="LearningCenter"
           component={LearningCenterScreen}
           options={{ title: 'Learning Center' }}
+        />
+        <Stack.Screen
+          name="Simulator"
+          component={SimulatorScreen}
+          options={{ title: 'Awareness Simulator' }}
         />
       </Stack.Navigator>
     </NavigationContainer>
