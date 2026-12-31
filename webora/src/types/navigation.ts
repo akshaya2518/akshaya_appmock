@@ -16,4 +16,5 @@ export type RootStackParamList = {
   Analysis: {
     url: string;
   };
+  DomainAwareness: undefined;
 };

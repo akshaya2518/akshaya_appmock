@@ -1,7 +1,7 @@
 import React from 'react';
 import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { AnalysisScreen, DetailsScreen } from '../screens';
+import { AnalysisScreen, DetailsScreen, DomainAwarenessScreen } from '../screens';
 import { useTheme } from '../theme';
 import type { RootStackParamList } from '../types/navigation';
 import { TabNavigator } from './TabNavigator';
@@ -53,6 +53,11 @@ export function RootNavigator() {
           name="Analysis"
           component={AnalysisScreen}
           options={{ title: 'Website Analysis' }}
+        />
+        <Stack.Screen
+          name="DomainAwareness"
+          component={DomainAwarenessScreen}
+          options={{ title: 'Domain & HTTPS Awareness' }}
         />
       </Stack.Navigator>
     </NavigationContainer>

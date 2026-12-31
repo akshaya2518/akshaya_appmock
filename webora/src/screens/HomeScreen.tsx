@@ -207,6 +207,13 @@ export function HomeScreen() {
       {/* Learning Resources */}
       <AppText variant="h3">Learning Resources</AppText>
       <View style={styles.list}>
+        <Card
+          title="Domain & HTTPS Awareness"
+          subtitle="Structure, subdomains, SSL/TLS & impersonation"
+          icon="shield-half-outline"
+          variant="accent"
+          onPress={() => navigation.navigate('DomainAwareness')}
+        />
         {LEARNING_RESOURCES.map((item) => (
           <Card
             key={item.id}
