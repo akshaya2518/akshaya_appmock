@@ -1,5 +1,5 @@
 import React from 'react';
-import { Linking, StyleSheet, View } from 'react-native';
+import { Alert, Linking, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText, Button, Card, IconBadge, ScreenContainer } from '../components';
 import { useTheme } from '../theme';
@@ -109,8 +109,24 @@ export function SafetyGuidelinesScreen() {
   const { theme } = useTheme();
   const { colors } = theme;
 
-  const openResource = (url: string) => {
-    void Linking.openURL(url);
+  const openResource = async (url: string) => {
+    const isAllowed =
+      url.startsWith('https://') || url === 'tel:1930';
+    if (!isAllowed) {
+      Alert.alert('Blocked Link', 'Only verified HTTPS and official helpline links are allowed.');
+      return;
+    }
+
+    try {
+      const supported = await Linking.canOpenURL(url);
+      if (!supported) {
+        Alert.alert('Unavailable', 'No application on this device can open this link.');
+        return;
+      }
+      await Linking.openURL(url);
+    } catch {
+      Alert.alert('Error', 'Unable to open the external resource right now.');
+    }
   };
 
   return (
