@@ -26,3 +26,10 @@ export {
   type ScanHistoryEntry,
 } from './scanHistory';
 export { generateAndSharePdfReport, type PdfReportInput } from './pdfReport';
+export {
+  loadLibrary,
+  addLibraryItem,
+  deleteLibraryItem,
+  type LibraryCategory,
+  type LibraryItem,
+} from './library';

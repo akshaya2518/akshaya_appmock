@@ -6,6 +6,7 @@ import {
   DetailsScreen,
   DomainAwarenessScreen,
   LearningCenterScreen,
+  LibraryScreen,
   ProgressScreen,
   QuizScreen,
   SafetyGuidelinesScreen,
@@ -98,6 +99,11 @@ export function RootNavigator() {
           name="ScanHistory"
           component={ScanHistoryScreen}
           options={{ title: 'Scan History' }}
+        />
+        <Stack.Screen
+          name="Library"
+          component={LibraryScreen}
+          options={{ title: 'Reference Library' }}
         />
       </Stack.Navigator>
     </NavigationContainer>

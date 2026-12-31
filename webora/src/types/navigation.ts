@@ -23,4 +23,5 @@ export type RootStackParamList = {
   Progress: undefined;
   SafetyGuidelines: undefined;
   ScanHistory: undefined;
+  Library: undefined;
 };
