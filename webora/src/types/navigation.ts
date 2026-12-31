@@ -21,4 +21,5 @@ export type RootStackParamList = {
   Simulator: undefined;
   Quiz: undefined;
   Progress: undefined;
+  SafetyGuidelines: undefined;
 };

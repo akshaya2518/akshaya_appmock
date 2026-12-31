@@ -14,3 +14,4 @@ export { LearningCenterScreen } from './LearningCenterScreen';
 export { SimulatorScreen } from './SimulatorScreen';
 export { QuizScreen } from './QuizScreen';
 export { ProgressScreen } from './ProgressScreen';
+export { SafetyGuidelinesScreen } from './SafetyGuidelinesScreen';

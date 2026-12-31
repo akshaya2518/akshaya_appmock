@@ -8,6 +8,7 @@ import {
   LearningCenterScreen,
   ProgressScreen,
   QuizScreen,
+  SafetyGuidelinesScreen,
   SimulatorScreen,
 } from '../screens';
 import { useTheme } from '../theme';
@@ -86,6 +87,11 @@ export function RootNavigator() {
           name="Progress"
           component={ProgressScreen}
           options={{ title: 'Learning Progress' }}
+        />
+        <Stack.Screen
+          name="SafetyGuidelines"
+          component={SafetyGuidelinesScreen}
+          options={{ title: 'Safety & Reporting' }}
         />
       </Stack.Navigator>
     </NavigationContainer>

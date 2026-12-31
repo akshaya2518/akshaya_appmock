@@ -208,10 +208,16 @@ export function HomeScreen() {
       <AppText variant="h3">Learning Resources</AppText>
       <View style={styles.list}>
         <Card
+          title="Safety Guidelines & Reporting"
+          subtitle="OTP safety, evidence & official Indian resources (1930)"
+          icon="shield-outline"
+          variant="accent"
+          onPress={() => navigation.navigate('SafetyGuidelines')}
+        />
+        <Card
           title="Learning Progress Dashboard"
           subtitle="Completed lessons, quiz scores, badges & streaks"
           icon="stats-chart-outline"
-          variant="accent"
           onPress={() => navigation.navigate('Progress')}
         />
         <Card
