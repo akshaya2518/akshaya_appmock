@@ -12,3 +12,4 @@ export { AnalysisScreen } from './AnalysisScreen';
 export { DomainAwarenessScreen } from './DomainAwarenessScreen';
 export { LearningCenterScreen } from './LearningCenterScreen';
 export { SimulatorScreen } from './SimulatorScreen';
+export { QuizScreen } from './QuizScreen';

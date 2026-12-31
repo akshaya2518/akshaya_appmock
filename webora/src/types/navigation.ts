@@ -19,4 +19,5 @@ export type RootStackParamList = {
   DomainAwareness: undefined;
   LearningCenter: undefined;
   Simulator: undefined;
+  Quiz: undefined;
 };

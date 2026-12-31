@@ -6,6 +6,7 @@ import {
   DetailsScreen,
   DomainAwarenessScreen,
   LearningCenterScreen,
+  QuizScreen,
   SimulatorScreen,
 } from '../screens';
 import { useTheme } from '../theme';
@@ -74,6 +75,11 @@ export function RootNavigator() {
           name="Simulator"
           component={SimulatorScreen}
           options={{ title: 'Awareness Simulator' }}
+        />
+        <Stack.Screen
+          name="Quiz"
+          component={QuizScreen}
+          options={{ title: 'Cybersecurity Quiz' }}
         />
       </Stack.Navigator>
     </NavigationContainer>
