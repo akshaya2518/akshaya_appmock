@@ -208,10 +208,16 @@ export function HomeScreen() {
       <AppText variant="h3">Learning Resources</AppText>
       <View style={styles.list}>
         <Card
+          title="Cybersecurity Learning Center"
+          subtitle="7 lessons: phishing, scams, banking fraud & more"
+          icon="school-outline"
+          variant="accent"
+          onPress={() => navigation.navigate('LearningCenter')}
+        />
+        <Card
           title="Domain & HTTPS Awareness"
           subtitle="Structure, subdomains, SSL/TLS & impersonation"
           icon="shield-half-outline"
-          variant="accent"
           onPress={() => navigation.navigate('DomainAwareness')}
         />
         {LEARNING_RESOURCES.map((item) => (

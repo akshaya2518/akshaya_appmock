@@ -17,4 +17,5 @@ export type RootStackParamList = {
     url: string;
   };
   DomainAwareness: undefined;
+  LearningCenter: undefined;
 };
