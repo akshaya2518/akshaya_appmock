@@ -34,6 +34,12 @@
     "plugins": [
       "expo-sharing",
       "expo-notifications"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "796c1aff-3f4b-4ffd-ba32-f8a402aa8093"
+      }
+    },
+    "owner": "akashya"
   }
 }
