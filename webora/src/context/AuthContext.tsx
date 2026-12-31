@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { onAuthStateChanged, type User } from 'firebase/auth';
+import { deleteUser, onAuthStateChanged, updateProfile, type User } from 'firebase/auth';
 import {
   auth,
   loginWithEmail,
@@ -21,6 +21,8 @@ interface AuthContextValue {
   sendPasswordReset: (email: string) => Promise<void>;
   resendVerification: () => Promise<void>;
   refreshUser: () => Promise<void>;
+  updateDisplayName: (name: string) => Promise<void>;
+  deleteAccount: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -79,6 +81,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (auth.currentUser) {
           const updated = await refreshCurrentUser(auth.currentUser);
           setUser(updated);
+        }
+      },
+      updateDisplayName: async (name: string) => {
+        if (auth.currentUser && name.trim()) {
+          await updateProfile(auth.currentUser, { displayName: name.trim() });
+          const updated = await refreshCurrentUser(auth.currentUser);
+          setUser(updated);
+        }
+      },
+      deleteAccount: async () => {
+        if (auth.currentUser) {
+          await deleteUser(auth.currentUser);
+          setUser(null);
         }
       },
     }),
