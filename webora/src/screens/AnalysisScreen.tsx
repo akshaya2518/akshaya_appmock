@@ -6,6 +6,7 @@ import {
   Button,
   Card,
   IconBadge,
+  RiskScoreGauge,
   ScreenContainer,
 } from '../components';
 import { useTheme } from '../theme';
@@ -175,13 +176,23 @@ export function AnalysisScreen({ route, navigation }: Props) {
         </Card>
       ) : (
         <>
-          {/* Summary Score Card */}
+          {/* Visual Risk Score Card */}
+          <Card>
+            <View style={styles.section}>
+              <AppText variant="overline" tone="cyan" style={styles.centerLabel}>
+                Website Risk Score
+              </AppText>
+              <RiskScoreGauge score={Math.min(100, assessment.riskPoints)} />
+            </View>
+          </Card>
+
+          {/* Summary Card */}
           <Card>
             <View style={styles.row}>
               <IconBadge name={riskIcon} tone={riskTone} containerSize={48} size={26} />
               <View style={styles.flex}>
                 <AppText variant="overline" tone="cyan">
-                  {assessment.risk.toUpperCase()} • SCORE {assessment.score}/100
+                  {assessment.risk.toUpperCase()} • SAFETY {assessment.score}/100
                 </AppText>
                 <AppText variant="bodySmall" tone="secondary">
                   {assessment.summary}
@@ -307,6 +318,9 @@ const styles = StyleSheet.create({
   },
   section: {
     gap: 10,
+  },
+  centerLabel: {
+    textAlign: 'center',
   },
   row: {
     flexDirection: 'row',

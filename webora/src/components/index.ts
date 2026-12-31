@@ -5,3 +5,4 @@ export { IconBadge } from './IconBadge';
 export { AppText } from './Typography';
 export { Input } from './Input';
 export { UrlScannerInput } from './UrlScannerInput';
+export { RiskScoreGauge } from './RiskScoreGauge';
