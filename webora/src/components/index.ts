@@ -4,3 +4,4 @@ export { Button, type ButtonVariant, type ButtonSize } from './Button';
 export { IconBadge } from './IconBadge';
 export { AppText } from './Typography';
 export { Input } from './Input';
+export { UrlScannerInput } from './UrlScannerInput';

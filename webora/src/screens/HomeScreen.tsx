@@ -9,8 +9,8 @@ import {
   Button,
   Card,
   IconBadge,
-  Input,
   ScreenContainer,
+  UrlScannerInput,
 } from '../components';
 import { useAuth } from '../context/AuthContext';
 import { useResponsive } from '../hooks';
@@ -55,8 +55,6 @@ export function HomeScreen() {
   const { isTablet } = useResponsive();
   const { colors, radii, spacing } = theme;
 
-  const [urlInput, setUrlInput] = useState('');
-  const [scanError, setScanError] = useState('');
   const [latestResult, setLatestResult] = useState<ScanResult | null>(null);
   const [recentScans, setRecentScans] = useState<ScanResult[]>(INITIAL_SCANS);
 
@@ -64,16 +62,10 @@ export function HomeScreen() {
     ? 'Guest'
     : user?.displayName?.split(' ')[0] || 'Guardian';
 
-  const handleScan = () => {
-    setScanError('');
-    if (!urlInput.trim()) {
-      setScanError('Enter a website URL to scan.');
-      return;
-    }
-    const result = analyzeUrl(urlInput);
+  const handleScanUrl = (normalizedUrl: string) => {
+    const result = analyzeUrl(normalizedUrl);
     setLatestResult(result);
     setRecentScans((prev) => [result, ...prev.slice(0, 4)]);
-    setUrlInput('');
   };
 
   const getRiskTone = (risk: ScanResult['risk']) => {
@@ -133,22 +125,8 @@ export function HomeScreen() {
           <AppText variant="overline" tone="cyan">
             Website Scanner
           </AppText>
-          <Input
-            label="Website URL"
-            placeholder="https://example.com"
-            icon="search-outline"
-            autoCapitalize="none"
-            autoCorrect={false}
-            keyboardType="url"
-            value={urlInput}
-            onChangeText={setUrlInput}
-            error={scanError}
-          />
-          <Button
-            title="Scan Website"
-            icon="scan-outline"
-            fullWidth
-            onPress={handleScan}
+          <UrlScannerInput
+            onScan={(parsed) => handleScanUrl(parsed.normalizedUrl)}
           />
 
           {latestResult ? (
