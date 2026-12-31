@@ -30,7 +30,7 @@
     "web": "expo start --web",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --test src/utils/__tests__/urlValidator.test.ts"
+    "test": "node --test src/utils/__tests__/urlValidator.test.ts src/utils/__tests__/riskEngine.test.ts"
   },
   "private": true
 }
