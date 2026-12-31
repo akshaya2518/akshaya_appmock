@@ -10,7 +10,7 @@ import {
   ScreenContainer,
 } from '../components';
 import { useAuth } from '../context/AuthContext';
-import { saveScanToHistory } from '../services';
+import { generateAndSharePdfReport, saveScanToHistory } from '../services';
 import { useTheme } from '../theme';
 import type { RootStackParamList } from '../types/navigation';
 import { evaluateWebsiteRisk, type RiskAssessment } from '../utils';
@@ -78,6 +78,8 @@ export function AnalysisScreen({ route, navigation }: Props) {
   const [progress] = useState(() => new Animated.Value(0));
   const [stepIndex, setStepIndex] = useState(0);
   const [isScanning, setIsScanning] = useState(true);
+  const [exportingPdf, setExportingPdf] = useState(false);
+  const [pdfNotice, setPdfNotice] = useState('');
   const [assessment] = useState<RiskAssessment>(() => evaluateWebsiteRisk(url));
 
   useEffect(() => {
@@ -128,6 +130,23 @@ export function AnalysisScreen({ route, navigation }: Props) {
 
   const positives = getPositiveObservations(assessment);
   const recommendations = getRecommendations(assessment.risk);
+
+  const handleExportPdf = async () => {
+    setPdfNotice('');
+    setExportingPdf(true);
+    try {
+      await generateAndSharePdfReport({
+        assessment,
+        positives,
+        recommendations,
+      });
+      setPdfNotice('PDF report generated and ready to share.');
+    } catch {
+      setPdfNotice('Unable to generate PDF report on this device.');
+    } finally {
+      setExportingPdf(false);
+    }
+  };
 
   return (
     <ScreenContainer scrollable>
@@ -305,6 +324,19 @@ export function AnalysisScreen({ route, navigation }: Props) {
               </AppText>
             </View>
           </Card>
+
+          <Button
+            title="Download / Share PDF Report"
+            icon="share-social-outline"
+            fullWidth
+            loading={exportingPdf}
+            onPress={handleExportPdf}
+          />
+          {pdfNotice ? (
+            <AppText variant="bodySmall" tone="cyan" style={styles.centerLabel}>
+              {pdfNotice}
+            </AppText>
+          ) : null}
 
           <Button
             title="Scan Another Website"

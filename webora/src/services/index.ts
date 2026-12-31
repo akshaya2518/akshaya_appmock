@@ -25,3 +25,4 @@ export {
   clearScanHistory,
   type ScanHistoryEntry,
 } from './scanHistory';
+export { generateAndSharePdfReport, type PdfReportInput } from './pdfReport';
