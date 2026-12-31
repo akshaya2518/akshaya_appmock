@@ -1,13 +1,17 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { deleteUser, onAuthStateChanged, updateProfile, type User } from 'firebase/auth';
+import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
   auth,
+  deleteUserAccount,
+  getLocalSessionUser,
+  isFirebaseConfigured,
   loginWithEmail,
   logoutUser,
   refreshCurrentUser,
   registerWithEmail,
   resendVerificationEmail,
   resetPassword,
+  updateUserDisplayName,
 } from '../services';
 
 interface AuthContextValue {
@@ -33,6 +37,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!isFirebaseConfigured) {
+      getLocalSessionUser()
+        .then((sessionUser) => {
+          setUser(sessionUser);
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+      return;
+    }
+
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       setUser(firebaseUser);
       if (firebaseUser) {
@@ -84,15 +99,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
       },
       updateDisplayName: async (name: string) => {
-        if (auth.currentUser && name.trim()) {
-          await updateProfile(auth.currentUser, { displayName: name.trim() });
-          const updated = await refreshCurrentUser(auth.currentUser);
+        if (user && name.trim()) {
+          const updated = await updateUserDisplayName(user, name.trim());
           setUser(updated);
         }
       },
       deleteAccount: async () => {
-        if (auth.currentUser) {
-          await deleteUser(auth.currentUser);
+        if (user) {
+          await deleteUserAccount(user);
           setUser(null);
         }
       },

@@ -57,8 +57,8 @@ export function LoginScreen({ navigation }: Props) {
 
         {!isFirebaseConfigured ? (
           <Card variant="outlined">
-            <AppText variant="bodySmall" style={{ color: theme.colors.warning }}>
-              Configure your Firebase keys in `.env` (see `.env.example`) to enable live authentication.
+            <AppText variant="bodySmall" tone="cyan">
+              Local Account Mode active — register and sign in directly on this device, or continue as Guest.
             </AppText>
           </Card>
         ) : null}

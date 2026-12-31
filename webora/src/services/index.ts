@@ -1,12 +1,15 @@
 export { hasCompletedOnboarding, setOnboardingCompleted } from './storage';
 export { auth, app, isFirebaseConfigured } from './firebase';
 export {
+  getLocalSessionUser,
   registerWithEmail,
   loginWithEmail,
   logoutUser,
   resetPassword,
   resendVerificationEmail,
   refreshCurrentUser,
+  updateUserDisplayName,
+  deleteUserAccount,
   getAuthErrorMessage,
 } from './auth';
 export {
