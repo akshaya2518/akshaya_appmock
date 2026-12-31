@@ -1,13 +1,15 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { RootNavigator } from './src/navigation';
-import { OnboardingScreen, SplashScreen } from './src/screens';
+import { AuthProvider, useAuth } from './src/context/AuthContext';
+import { AuthNavigator, RootNavigator } from './src/navigation';
+import { OnboardingScreen, SplashScreen, VerifyEmailScreen } from './src/screens';
 import { hasCompletedOnboarding, setOnboardingCompleted } from './src/services';
 import { ThemeProvider, useTheme } from './src/theme';
 
 function ThemedApp() {
   const { theme } = useTheme();
+  const { user, isGuest, loading: authLoading } = useAuth();
   const [showSplash, setShowSplash] = useState(true);
   const [onboardingDone, setOnboardingDone] = useState<boolean | null>(null);
 
@@ -24,7 +26,7 @@ function ThemedApp() {
     setOnboardingDone(true);
   }, []);
 
-  if (showSplash || onboardingDone === null) {
+  if (showSplash || onboardingDone === null || authLoading) {
     return (
       <>
         <SplashScreen onFinish={handleSplashFinish} />
@@ -42,6 +44,24 @@ function ThemedApp() {
     );
   }
 
+  if (!user && !isGuest) {
+    return (
+      <>
+        <AuthNavigator />
+        <StatusBar style={theme.isDark ? 'light' : 'dark'} />
+      </>
+    );
+  }
+
+  if (user && !user.emailVerified) {
+    return (
+      <>
+        <VerifyEmailScreen />
+        <StatusBar style={theme.isDark ? 'light' : 'dark'} />
+      </>
+    );
+  }
+
   return (
     <>
       <RootNavigator />
@@ -54,7 +74,9 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <ThemeProvider>
-        <ThemedApp />
+        <AuthProvider>
+          <ThemedApp />
+        </AuthProvider>
       </ThemeProvider>
     </SafeAreaProvider>
   );
