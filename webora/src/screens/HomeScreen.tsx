@@ -1,68 +1,119 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import type { CompositeNavigationProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import {
   AppText,
   Button,
   Card,
   IconBadge,
+  Input,
   ScreenContainer,
 } from '../components';
-import { APP_CONFIG } from '../constants/app';
+import { useAuth } from '../context/AuthContext';
 import { useResponsive } from '../hooks';
 import { useTheme } from '../theme';
-import type { RootStackParamList } from '../types/navigation';
+import type { MainTabParamList, RootStackParamList } from '../types/navigation';
+import { analyzeUrl, INITIAL_SCANS, type ScanResult } from '../utils';
 
-type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
+type DashboardNavProp = CompositeNavigationProp<
+  BottomTabNavigationProp<MainTabParamList, 'Home'>,
+  NativeStackNavigationProp<RootStackParamList>
+>;
 
-const MODULES = [
+const LEARNING_RESOURCES = [
   {
-    id: 'threat-monitor',
-    title: 'Threat Monitor',
-    subtitle: 'Real-time anomaly & intrusion alerts',
-    icon: 'pulse-outline' as const,
+    id: 'phishing-basics',
+    title: 'Spotting Phishing URLs',
+    subtitle: 'Learn how attackers spoof trusted domains',
+    icon: 'book-outline' as const,
     description:
-      'Monitors incoming traffic patterns and surfaces high-priority security anomalies using high-contrast navy and cyan visual hierarchy.',
+      'Check the root domain before the first slash, watch for misspelled brand names (like paypa1.com), and be cautious with unexpected login links.',
   },
   {
-    id: 'access-control',
-    title: 'Zero-Trust Access',
-    subtitle: 'Identity verification & session guard',
-    icon: 'finger-print-outline' as const,
-    description:
-      'Enforces strict verification on every request with clear status indicators, accessible typography, and responsive cards.',
-  },
-  {
-    id: 'encryption',
-    title: 'Vault Encryption',
-    subtitle: 'End-to-end key & token management',
+    id: 'https-guide',
+    title: 'HTTPS & Certificates',
+    subtitle: 'Understand encrypted connections safely',
     icon: 'lock-closed-outline' as const,
     description:
-      'Built on consistent design tokens supporting both light and dark cybersecurity themes across phone and tablet screens.',
+      'HTTPS encrypts traffic between your device and the website. Always look for HTTPS on sensitive forms, though remember phishing sites can also use HTTPS.',
   },
 ];
 
+const SAFETY_TIPS = [
+  'Never enter passwords from links inside urgent emails or SMS messages.',
+  'Verify the exact domain spelling before signing in to banking or work portals.',
+  'Enable two-factor authentication (2FA) on all critical accounts.',
+];
+
 export function HomeScreen() {
-  const navigation = useNavigation<NavigationProp>();
+  const navigation = useNavigation<DashboardNavProp>();
+  const { user, isGuest } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const { isTablet } = useResponsive();
+  const { colors, radii, spacing } = theme;
+
+  const [urlInput, setUrlInput] = useState('');
+  const [scanError, setScanError] = useState('');
+  const [latestResult, setLatestResult] = useState<ScanResult | null>(null);
+  const [recentScans, setRecentScans] = useState<ScanResult[]>(INITIAL_SCANS);
+
+  const displayName = isGuest
+    ? 'Guest'
+    : user?.displayName?.split(' ')[0] || 'Guardian';
+
+  const handleScan = () => {
+    setScanError('');
+    if (!urlInput.trim()) {
+      setScanError('Enter a website URL to scan.');
+      return;
+    }
+    const result = analyzeUrl(urlInput);
+    setLatestResult(result);
+    setRecentScans((prev) => [result, ...prev.slice(0, 4)]);
+    setUrlInput('');
+  };
+
+  const getRiskTone = (risk: ScanResult['risk']) => {
+    if (risk === 'safe') return 'success' as const;
+    if (risk === 'suspicious') return 'warning' as const;
+    return 'error' as const;
+  };
+
+  const getRiskIcon = (risk: ScanResult['risk']) => {
+    if (risk === 'safe') return 'checkmark-circle-outline' as const;
+    if (risk === 'suspicious') return 'warning-outline' as const;
+    return 'alert-circle-outline' as const;
+  };
 
   return (
     <ScreenContainer scrollable>
+      {/* Welcome Banner */}
       <View
         style={[
           styles.hero,
           {
-            backgroundColor: theme.colors.navy,
-            borderColor: theme.colors.cyan,
-            borderRadius: theme.radii.lg,
-            padding: theme.spacing.lg,
+            backgroundColor: colors.navy,
+            borderColor: colors.cyan,
+            borderRadius: radii.lg,
+            padding: spacing.lg,
           },
         ]}
       >
         <View style={styles.heroTop}>
-          <IconBadge name="shield-checkmark" tone="cyan" containerSize={48} size={26} />
+          <View style={styles.heroIdentity}>
+            <IconBadge name="shield-checkmark" tone="cyan" containerSize={44} size={24} />
+            <View>
+              <AppText variant="overline" tone="cyan">
+                Webora Dashboard
+              </AppText>
+              <AppText variant="h2" style={styles.heroTitle}>
+                Welcome, {displayName}
+              </AppText>
+            </View>
+          </View>
           <Button
             title={theme.isDark ? 'Light' : 'Dark'}
             variant="ghost"
@@ -71,40 +122,113 @@ export function HomeScreen() {
             onPress={toggleTheme}
           />
         </View>
-        <AppText variant="overline" tone="cyan">
-          Cybersecurity Command Center
+        <AppText variant="bodySmall" style={styles.heroSubtitle}>
+          Scan websites for phishing indicators, review recent checks, and sharpen your safe browsing habits.
         </AppText>
-        <AppText variant="display" style={styles.heroTitle}>
-          {APP_CONFIG.name}
-        </AppText>
-        <AppText variant="body" style={styles.heroSubtitle}>
-          Secure, high-contrast UI design system crafted with navy blue, white, and cyan.
-        </AppText>
-        <View style={[styles.actions, isTablet && styles.actionsRow]}>
+      </View>
+
+      {/* Website Scanner */}
+      <Card>
+        <View style={styles.sectionStack}>
+          <AppText variant="overline" tone="cyan">
+            Website Scanner
+          </AppText>
+          <Input
+            label="Website URL"
+            placeholder="https://example.com"
+            icon="search-outline"
+            autoCapitalize="none"
+            autoCorrect={false}
+            keyboardType="url"
+            value={urlInput}
+            onChangeText={setUrlInput}
+            error={scanError}
+          />
           <Button
-            title="Inspect System"
-            icon="layers-outline"
+            title="Scan Website"
+            icon="scan-outline"
+            fullWidth
+            onPress={handleScan}
+          />
+
+          {latestResult ? (
+            <View
+              style={[
+                styles.resultBox,
+                {
+                  backgroundColor: colors.surfaceAlt,
+                  borderColor: colors.border,
+                  borderRadius: radii.md,
+                },
+              ]}
+            >
+              <View style={styles.resultHeader}>
+                <IconBadge
+                  name={getRiskIcon(latestResult.risk)}
+                  tone={getRiskTone(latestResult.risk)}
+                  containerSize={36}
+                  size={20}
+                />
+                <View style={styles.flex}>
+                  <AppText variant="label" tone="cyan">
+                    {latestResult.risk.toUpperCase()} • SCORE {latestResult.score}/100
+                  </AppText>
+                  <AppText variant="bodySmall" numberOfLines={1}>
+                    {latestResult.url}
+                  </AppText>
+                </View>
+              </View>
+              <AppText variant="bodySmall" tone="secondary">
+                {latestResult.summary}
+              </AppText>
+            </View>
+          ) : null}
+        </View>
+      </Card>
+
+      {/* Module Navigation */}
+      <AppText variant="h3">Application Modules</AppText>
+      <View style={[styles.moduleRow, isTablet && styles.moduleRowWide]}>
+        <Button
+          title="Design System"
+          variant="secondary"
+          icon="grid-outline"
+          onPress={() => navigation.navigate('Explore')}
+          style={styles.moduleBtn}
+        />
+        <Button
+          title="Profile & Settings"
+          variant="outline"
+          icon="person-outline"
+          onPress={() => navigation.navigate('Profile')}
+          style={styles.moduleBtn}
+        />
+      </View>
+
+      {/* Recent Scans */}
+      <AppText variant="h3">Recent Scans</AppText>
+      <View style={styles.list}>
+        {recentScans.map((scan) => (
+          <Card
+            key={scan.id}
+            title={scan.url}
+            subtitle={`${scan.risk.toUpperCase()} • Score ${scan.score}/100 • ${scan.scannedAt}`}
+            icon={getRiskIcon(scan.risk)}
             onPress={() =>
               navigation.navigate('Details', {
-                id: 'design-system',
-                title: 'Webora Design System',
-                description:
-                  'Includes light/dark themes, typography scale, reusable buttons, cards, icon badges, and responsive layout hooks.',
+                id: 'scan-result',
+                title: `Scan: ${scan.risk.toUpperCase()}`,
+                description: `${scan.url}\n\n${scan.summary}\n\nFindings:\n- ${scan.indicators.join('\n- ')}`,
               })
             }
           />
-          <Button
-            title={theme.isDark ? 'Switch to Light' : 'Switch to Dark'}
-            variant="outline"
-            icon="color-palette-outline"
-            onPress={toggleTheme}
-          />
-        </View>
+        ))}
       </View>
 
-      <AppText variant="h3">Security Modules</AppText>
+      {/* Learning Resources */}
+      <AppText variant="h3">Learning Resources</AppText>
       <View style={styles.list}>
-        {MODULES.map((item) => (
+        {LEARNING_RESOURCES.map((item) => (
           <Card
             key={item.id}
             title={item.title}
@@ -120,11 +244,33 @@ export function HomeScreen() {
           />
         ))}
       </View>
+
+      {/* Safety Tips */}
+      <Card variant="accent">
+        <View style={styles.sectionStack}>
+          <AppText variant="overline" tone="cyan">
+            Safety Tips
+          </AppText>
+          {SAFETY_TIPS.map((tip) => (
+            <View key={tip} style={styles.tipRow}>
+              <AppText variant="bodySmall" tone="cyan">
+                •
+              </AppText>
+              <AppText variant="bodySmall" style={styles.tipText}>
+                {tip}
+              </AppText>
+            </View>
+          ))}
+        </View>
+      </Card>
     </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
+  flex: {
+    flex: 1,
+  },
   hero: {
     borderWidth: 1,
     gap: 10,
@@ -133,7 +279,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 4,
+    gap: 12,
+  },
+  heroIdentity: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    flex: 1,
   },
   heroTitle: {
     color: '#FFFFFF',
@@ -141,14 +293,37 @@ const styles = StyleSheet.create({
   heroSubtitle: {
     color: '#CBD5E1',
   },
-  actions: {
-    gap: 10,
-    marginTop: 6,
+  sectionStack: {
+    gap: 12,
   },
-  actionsRow: {
+  resultBox: {
+    borderWidth: 1,
+    padding: 12,
+    gap: 8,
+  },
+  resultHeader: {
     flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  moduleRow: {
+    gap: 10,
+  },
+  moduleRowWide: {
+    flexDirection: 'row',
+  },
+  moduleBtn: {
+    flex: 1,
   },
   list: {
     gap: 10,
+  },
+  tipRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  tipText: {
+    color: '#E2E8F0',
+    flex: 1,
   },
 });
