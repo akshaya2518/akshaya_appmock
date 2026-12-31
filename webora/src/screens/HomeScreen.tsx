@@ -193,13 +193,7 @@ export function HomeScreen() {
             title={scan.url}
             subtitle={`${scan.risk.toUpperCase()} • Score ${scan.score}/100 • ${scan.scannedAt}`}
             icon={getRiskIcon(scan.risk)}
-            onPress={() =>
-              navigation.navigate('Details', {
-                id: 'scan-result',
-                title: `Scan: ${scan.risk.toUpperCase()}`,
-                description: `${scan.url}\n\n${scan.summary}\n\nFindings:\n- ${scan.indicators.join('\n- ')}`,
-              })
-            }
+            onPress={() => navigation.navigate('Analysis', { url: scan.url })}
           />
         ))}
       </View>

@@ -1,96 +1,113 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { AppText, Button, Card, IconBadge, ScreenContainer } from '../components';
-import { useTheme } from '../theme';
+import { useNavigation } from '@react-navigation/native';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import type { CompositeNavigationProp } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { AppText, Card, ScreenContainer } from '../components';
+import type { MainTabParamList, RootStackParamList } from '../types/navigation';
+
+type HubNavProp = CompositeNavigationProp<
+  BottomTabNavigationProp<MainTabParamList, 'Explore'>,
+  NativeStackNavigationProp<RootStackParamList>
+>;
 
 export function ExploreScreen() {
-  const { theme } = useTheme();
-  const { colors, radii } = theme;
-
-  const swatches = [
-    { name: 'Navy', hex: colors.navy },
-    { name: 'Cyan', hex: colors.cyan },
-    { name: 'Surface', hex: colors.surface },
-    { name: 'Border', hex: colors.borderStrong },
-  ];
+  const navigation = useNavigation<HubNavProp>();
 
   return (
     <ScreenContainer scrollable>
       <View style={styles.header}>
-        <AppText variant="h1">Design System</AppText>
+        <AppText variant="h1">All Webora Modules</AppText>
         <AppText variant="bodySmall" tone="secondary">
-          Reusable tokens, typography, buttons, cards, and icons for Webora.
+          Quick access to every scanning, learning, tracking, and safety tool.
         </AppText>
       </View>
 
-      <Card>
-        <AppText variant="overline" tone="cyan">
-          Color Palette
-        </AppText>
-        <View style={styles.swatchRow}>
-          {swatches.map((swatch) => (
-            <View key={swatch.name} style={styles.swatchItem}>
-              <View
-                style={[
-                  styles.swatchBox,
-                  {
-                    backgroundColor: swatch.hex,
-                    borderColor: colors.border,
-                    borderRadius: radii.sm,
-                  },
-                ]}
-              />
-              <AppText variant="label">{swatch.name}</AppText>
-              <AppText variant="bodySmall" tone="muted">
-                {swatch.hex}
-              </AppText>
-            </View>
-          ))}
-        </View>
-      </Card>
+      <AppText variant="overline" tone="cyan">
+        Scanning & Reports
+      </AppText>
+      <View style={styles.list}>
+        <Card
+          title="Website Scanner"
+          subtitle="Validate URLs and run risk analysis"
+          icon="scan-outline"
+          variant="accent"
+          onPress={() => navigation.navigate('Home')}
+        />
+        <Card
+          title="Scan History & Reports"
+          subtitle="Search, filter, reopen & share PDF reports"
+          icon="time-outline"
+          onPress={() => navigation.navigate('ScanHistory')}
+        />
+      </View>
 
-      <Card>
-        <AppText variant="overline" tone="cyan">
-          Typography
-        </AppText>
-        <View style={styles.typeStack}>
-          <AppText variant="display">Display Title</AppText>
-          <AppText variant="h1">Heading 1</AppText>
-          <AppText variant="h2">Heading 2</AppText>
-          <AppText variant="h3">Heading 3</AppText>
-          <AppText variant="body" tone="secondary">
-            Body copy optimized for crisp readability in dark and light modes.
-          </AppText>
-          <AppText variant="label" tone="cyan">
-            LABEL • STATUS TOKEN
-          </AppText>
-        </View>
-      </Card>
+      <AppText variant="overline" tone="cyan">
+        Learning & Practice
+      </AppText>
+      <View style={styles.list}>
+        <Card
+          title="Cybersecurity Learning Center"
+          subtitle="7 lessons with examples & prevention tips"
+          icon="school-outline"
+          onPress={() => navigation.navigate('LearningCenter')}
+        />
+        <Card
+          title="Domain & HTTPS Awareness"
+          subtitle="Structure, subdomains, SSL/TLS & impersonation"
+          icon="shield-half-outline"
+          onPress={() => navigation.navigate('DomainAwareness')}
+        />
+        <Card
+          title="Website Awareness Simulator"
+          subtitle="Spot warning signs on fictional URL previews"
+          icon="game-controller-outline"
+          onPress={() => navigation.navigate('Simulator')}
+        />
+        <Card
+          title="Cybersecurity Quiz"
+          subtitle="30 multiple-choice questions with explanations"
+          icon="help-circle-outline"
+          onPress={() => navigation.navigate('Quiz')}
+        />
+      </View>
 
-      <Card>
-        <AppText variant="overline" tone="cyan">
-          Buttons
-        </AppText>
-        <View style={styles.buttonStack}>
-          <Button title="Primary Action" icon="shield-outline" />
-          <Button title="Secondary Action" variant="secondary" icon="key-outline" />
-          <Button title="Outline Action" variant="outline" icon="scan-outline" />
-          <Button title="Ghost Action" variant="ghost" icon="flash-outline" />
-        </View>
-      </Card>
-
-      <Card>
-        <AppText variant="overline" tone="cyan">
-          Iconography
-        </AppText>
-        <View style={styles.iconRow}>
-          <IconBadge name="shield-checkmark-outline" tone="cyan" />
-          <IconBadge name="lock-closed-outline" tone="navy" />
-          <IconBadge name="checkmark-circle-outline" tone="success" />
-          <IconBadge name="warning-outline" tone="warning" />
-          <IconBadge name="alert-circle-outline" tone="error" />
-        </View>
-      </Card>
+      <AppText variant="overline" tone="cyan">
+        Progress & Safety
+      </AppText>
+      <View style={styles.list}>
+        <Card
+          title="Learning Progress"
+          subtitle="Completed lessons, scores, badges & streaks"
+          icon="stats-chart-outline"
+          onPress={() => navigation.navigate('Progress')}
+        />
+        <Card
+          title="Personal Reference Library"
+          subtitle="Saved bookmarks & offline reading"
+          icon="bookmarks-outline"
+          onPress={() => navigation.navigate('Library')}
+        />
+        <Card
+          title="Safety Guidelines & Reporting"
+          subtitle="OTP safety, evidence & Indian helpline 1930"
+          icon="shield-checkmark-outline"
+          onPress={() => navigation.navigate('SafetyGuidelines')}
+        />
+        <Card
+          title="Awareness Notifications"
+          subtitle="Daily tips, learning & quiz reminders"
+          icon="notifications-outline"
+          onPress={() => navigation.navigate('Notifications')}
+        />
+        <Card
+          title="Profile & Settings"
+          subtitle="Account, theme, language & legal pages"
+          icon="settings-outline"
+          onPress={() => navigation.navigate('Profile')}
+        />
+      </View>
     </ScreenContainer>
   );
 }
@@ -99,33 +116,7 @@ const styles = StyleSheet.create({
   header: {
     gap: 4,
   },
-  swatchRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 12,
-    marginTop: 12,
-  },
-  swatchItem: {
-    minWidth: 70,
-    gap: 4,
-  },
-  swatchBox: {
-    height: 44,
-    width: '100%',
-    borderWidth: 1,
-  },
-  typeStack: {
-    gap: 6,
-    marginTop: 8,
-  },
-  buttonStack: {
+  list: {
     gap: 10,
-    marginTop: 10,
-  },
-  iconRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 12,
-    marginTop: 10,
   },
 });
