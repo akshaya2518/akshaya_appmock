@@ -17,3 +17,4 @@ export { ProgressScreen } from './ProgressScreen';
 export { SafetyGuidelinesScreen } from './SafetyGuidelinesScreen';
 export { ScanHistoryScreen } from './ScanHistoryScreen';
 export { LibraryScreen } from './LibraryScreen';
+export { NotificationsScreen } from './NotificationsScreen';

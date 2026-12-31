@@ -33,3 +33,11 @@ export {
   type LibraryCategory,
   type LibraryItem,
 } from './library';
+export {
+  DEFAULT_PREFS,
+  loadNotificationPrefs,
+  saveNotificationPrefs,
+  syncAwarenessNotifications,
+  sendTestTipNotification,
+  type NotificationPrefs,
+} from './notifications';

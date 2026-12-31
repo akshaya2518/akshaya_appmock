@@ -7,6 +7,7 @@ import {
   DomainAwarenessScreen,
   LearningCenterScreen,
   LibraryScreen,
+  NotificationsScreen,
   ProgressScreen,
   QuizScreen,
   SafetyGuidelinesScreen,
@@ -104,6 +105,11 @@ export function RootNavigator() {
           name="Library"
           component={LibraryScreen}
           options={{ title: 'Reference Library' }}
+        />
+        <Stack.Screen
+          name="Notifications"
+          component={NotificationsScreen}
+          options={{ title: 'Awareness Notifications' }}
         />
       </Stack.Navigator>
     </NavigationContainer>
