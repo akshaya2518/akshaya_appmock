@@ -1,2 +1,1 @@
-// Custom React hooks for Webora.
-export {};
+export { useResponsive, BREAKPOINTS } from './useResponsive';

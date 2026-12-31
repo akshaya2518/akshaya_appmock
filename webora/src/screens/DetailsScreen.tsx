@@ -1,49 +1,47 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { ScreenContainer } from '../components';
-import { colors, radii, spacing } from '../theme';
+import { AppText, Button, Card, ScreenContainer } from '../components';
 import type { RootStackParamList } from '../types/navigation';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Details'>;
 
-export function DetailsScreen({ route }: Props) {
+export function DetailsScreen({ route, navigation }: Props) {
   const { id, title, description } = route.params;
 
   return (
     <ScreenContainer scrollable>
-      <View style={styles.card}>
-        <Text style={styles.tag}>{id.toUpperCase()}</Text>
-        <Text style={styles.title}>{title}</Text>
-        <Text style={styles.description}>{description}</Text>
-      </View>
+      <Card variant="accent">
+        <View style={styles.content}>
+          <AppText variant="overline" tone="cyan">
+            {id}
+          </AppText>
+          <AppText variant="h1" style={styles.title}>
+            {title}
+          </AppText>
+          <AppText variant="body" style={styles.description}>
+            {description}
+          </AppText>
+        </View>
+      </Card>
+      <Button
+        title="Back to Overview"
+        variant="outline"
+        icon="arrow-back-outline"
+        onPress={() => navigation.goBack()}
+      />
     </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
-    backgroundColor: colors.surface,
-    borderRadius: radii.lg,
-    padding: spacing.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    gap: spacing.sm,
-  },
-  tag: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: colors.primary,
-    letterSpacing: 1,
+  content: {
+    gap: 8,
   },
   title: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: colors.text,
+    color: '#FFFFFF',
   },
   description: {
-    fontSize: 15,
-    lineHeight: 22,
-    color: colors.textSecondary,
+    color: '#CBD5E1',
   },
 });

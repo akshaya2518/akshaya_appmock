@@ -1,19 +1,40 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Card, ScreenContainer } from '../components';
+import { AppText, Button, Card, ScreenContainer } from '../components';
 import { APP_CONFIG } from '../constants/app';
-import { colors, radii, spacing } from '../theme';
+import { useTheme } from '../theme';
 
 export function ProfileScreen() {
+  const { theme, toggleTheme } = useTheme();
+  const { colors, radii, spacing } = theme;
+
   return (
     <ScreenContainer scrollable>
-      <View style={styles.profileCard}>
-        <View style={styles.avatar}>
-          <Ionicons name="globe-outline" size={32} color={colors.surface} />
+      <View
+        style={[
+          styles.profileCard,
+          {
+            backgroundColor: colors.surface,
+            borderColor: colors.border,
+            borderRadius: radii.lg,
+            padding: spacing.lg,
+          },
+        ]}
+      >
+        <View style={[styles.avatar, { backgroundColor: colors.navy, borderColor: colors.cyan }]}>
+          <Ionicons name="shield-checkmark" size={32} color={colors.cyan} />
         </View>
-        <Text style={styles.name}>{APP_CONFIG.name}</Text>
-        <Text style={styles.meta}>Version {APP_CONFIG.version}</Text>
+        <AppText variant="h2">{APP_CONFIG.name}</AppText>
+        <AppText variant="bodySmall" tone="secondary">
+          Version {APP_CONFIG.version} • {theme.isDark ? 'Dark Theme' : 'Light Theme'}
+        </AppText>
+        <Button
+          title={theme.isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          icon={theme.isDark ? 'sunny-outline' : 'moon-outline'}
+          onPress={toggleTheme}
+          style={styles.themeButton}
+        />
       </View>
 
       <View style={styles.list}>
@@ -23,14 +44,14 @@ export function ProfileScreen() {
           icon="logo-android"
         />
         <Card
-          title="Language"
-          subtitle="TypeScript (strict mode)"
-          icon="code-slash-outline"
+          title="Theme Engine"
+          subtitle="Dynamic navy, white & cyan light/dark modes"
+          icon="color-palette-outline"
         />
         <Card
-          title="Linting"
-          subtitle="ESLint with eslint-config-expo"
-          icon="checkmark-circle-outline"
+          title="Responsive Layout"
+          subtitle="Adaptive breakpoints for compact & tablet screens"
+          icon="resize-outline"
         />
       </View>
     </ScreenContainer>
@@ -39,33 +60,23 @@ export function ProfileScreen() {
 
 const styles = StyleSheet.create({
   profileCard: {
-    backgroundColor: colors.surface,
-    borderRadius: radii.lg,
-    padding: spacing.lg,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: colors.border,
-    gap: spacing.xs,
+    gap: 6,
   },
   avatar: {
-    width: 64,
-    height: 64,
-    borderRadius: radii.full,
-    backgroundColor: colors.primary,
+    width: 68,
+    height: 68,
+    borderRadius: 9999,
+    borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: spacing.xs,
+    marginBottom: 6,
   },
-  name: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: colors.text,
-  },
-  meta: {
-    fontSize: 13,
-    color: colors.textSecondary,
+  themeButton: {
+    marginTop: 10,
   },
   list: {
-    gap: spacing.sm,
+    gap: 10,
   },
 });

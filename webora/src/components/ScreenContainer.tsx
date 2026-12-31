@@ -1,7 +1,8 @@
 import React from 'react';
 import { ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { colors, spacing } from '../theme';
+import { useResponsive } from '../hooks';
+import { useTheme } from '../theme';
 
 type ScreenContainerProps = {
   children: React.ReactNode;
@@ -14,11 +15,26 @@ export function ScreenContainer({
   scrollable = false,
   style,
 }: ScreenContainerProps) {
+  const { theme } = useTheme();
+  const { horizontalPadding, contentMaxWidth } = useResponsive();
+
+  const innerStyle: ViewStyle = {
+    width: '100%',
+    maxWidth: contentMaxWidth,
+    alignSelf: 'center',
+    paddingHorizontal: horizontalPadding,
+    paddingVertical: theme.spacing.md,
+    gap: theme.spacing.md,
+  };
+
   if (scrollable) {
     return (
-      <SafeAreaView style={styles.safeArea} edges={['bottom', 'left', 'right']}>
+      <SafeAreaView
+        style={[styles.safeArea, { backgroundColor: theme.colors.background }]}
+        edges={['bottom', 'left', 'right']}
+      >
         <ScrollView
-          contentContainerStyle={[styles.scrollContent, style]}
+          contentContainerStyle={[innerStyle, style]}
           showsVerticalScrollIndicator={false}
         >
           {children}
@@ -28,8 +44,11 @@ export function ScreenContainer({
   }
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['bottom', 'left', 'right']}>
-      <View style={[styles.content, style]}>{children}</View>
+    <SafeAreaView
+      style={[styles.safeArea, { backgroundColor: theme.colors.background }]}
+      edges={['bottom', 'left', 'right']}
+    >
+      <View style={[styles.flex, innerStyle, style]}>{children}</View>
     </SafeAreaView>
   );
 }
@@ -37,14 +56,8 @@ export function ScreenContainer({
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: colors.background,
   },
-  content: {
+  flex: {
     flex: 1,
-    padding: spacing.md,
-  },
-  scrollContent: {
-    padding: spacing.md,
-    gap: spacing.md,
   },
 });
