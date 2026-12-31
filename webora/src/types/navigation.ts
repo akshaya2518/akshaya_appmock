@@ -22,4 +22,5 @@ export type RootStackParamList = {
   Quiz: undefined;
   Progress: undefined;
   SafetyGuidelines: undefined;
+  ScanHistory: undefined;
 };

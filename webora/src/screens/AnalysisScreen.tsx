@@ -9,6 +9,8 @@ import {
   RiskScoreGauge,
   ScreenContainer,
 } from '../components';
+import { useAuth } from '../context/AuthContext';
+import { saveScanToHistory } from '../services';
 import { useTheme } from '../theme';
 import type { RootStackParamList } from '../types/navigation';
 import { evaluateWebsiteRisk, type RiskAssessment } from '../utils';
@@ -69,6 +71,7 @@ function getRecommendations(risk: RiskAssessment['risk']): string[] {
 
 export function AnalysisScreen({ route, navigation }: Props) {
   const { url } = route.params;
+  const { user } = useAuth();
   const { theme } = useTheme();
   const { colors, radii } = theme;
 
@@ -76,6 +79,10 @@ export function AnalysisScreen({ route, navigation }: Props) {
   const [stepIndex, setStepIndex] = useState(0);
   const [isScanning, setIsScanning] = useState(true);
   const [assessment] = useState<RiskAssessment>(() => evaluateWebsiteRisk(url));
+
+  useEffect(() => {
+    void saveScanToHistory(url, user?.uid);
+  }, [url, user?.uid]);
 
   useEffect(() => {
     const animation = Animated.timing(progress, {

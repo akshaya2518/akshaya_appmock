@@ -9,6 +9,7 @@ import {
   ProgressScreen,
   QuizScreen,
   SafetyGuidelinesScreen,
+  ScanHistoryScreen,
   SimulatorScreen,
 } from '../screens';
 import { useTheme } from '../theme';
@@ -92,6 +93,11 @@ export function RootNavigator() {
           name="SafetyGuidelines"
           component={SafetyGuidelinesScreen}
           options={{ title: 'Safety & Reporting' }}
+        />
+        <Stack.Screen
+          name="ScanHistory"
+          component={ScanHistoryScreen}
+          options={{ title: 'Scan History' }}
         />
       </Stack.Navigator>
     </NavigationContainer>

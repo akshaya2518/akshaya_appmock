@@ -18,3 +18,10 @@ export {
   type LearningProgress,
   type QuizAttempt,
 } from './progress';
+export {
+  loadScanHistory,
+  saveScanToHistory,
+  deleteScanHistoryEntry,
+  clearScanHistory,
+  type ScanHistoryEntry,
+} from './scanHistory';
