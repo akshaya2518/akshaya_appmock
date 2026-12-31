@@ -1,2 +1,1 @@
-// API clients and service modules for Webora.
-export {};
+export { hasCompletedOnboarding, setOnboardingCompleted } from './storage';
