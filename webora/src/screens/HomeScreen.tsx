@@ -66,6 +66,7 @@ export function HomeScreen() {
     const result = analyzeUrl(normalizedUrl);
     setLatestResult(result);
     setRecentScans((prev) => [result, ...prev.slice(0, 4)]);
+    navigation.navigate('Analysis', { url: normalizedUrl });
   };
 
   const getRiskTone = (risk: ScanResult['risk']) => {

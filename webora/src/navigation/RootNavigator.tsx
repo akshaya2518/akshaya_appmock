@@ -1,7 +1,7 @@
 import React from 'react';
 import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { DetailsScreen } from '../screens';
+import { AnalysisScreen, DetailsScreen } from '../screens';
 import { useTheme } from '../theme';
 import type { RootStackParamList } from '../types/navigation';
 import { TabNavigator } from './TabNavigator';
@@ -48,6 +48,11 @@ export function RootNavigator() {
           name="Details"
           component={DetailsScreen}
           options={({ route }) => ({ title: route.params.title })}
+        />
+        <Stack.Screen
+          name="Analysis"
+          component={AnalysisScreen}
+          options={{ title: 'Website Analysis' }}
         />
       </Stack.Navigator>
     </NavigationContainer>

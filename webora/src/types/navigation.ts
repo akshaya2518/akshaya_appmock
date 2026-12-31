@@ -13,4 +13,7 @@ export type RootStackParamList = {
     title: string;
     description: string;
   };
+  Analysis: {
+    url: string;
+  };
 };
