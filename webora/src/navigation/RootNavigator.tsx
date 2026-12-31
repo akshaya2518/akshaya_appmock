@@ -6,6 +6,7 @@ import {
   DetailsScreen,
   DomainAwarenessScreen,
   LearningCenterScreen,
+  ProgressScreen,
   QuizScreen,
   SimulatorScreen,
 } from '../screens';
@@ -80,6 +81,11 @@ export function RootNavigator() {
           name="Quiz"
           component={QuizScreen}
           options={{ title: 'Cybersecurity Quiz' }}
+        />
+        <Stack.Screen
+          name="Progress"
+          component={ProgressScreen}
+          options={{ title: 'Learning Progress' }}
         />
       </Stack.Navigator>
     </NavigationContainer>

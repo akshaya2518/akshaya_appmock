@@ -9,3 +9,12 @@ export {
   refreshCurrentUser,
   getAuthErrorMessage,
 } from './auth';
+export {
+  loadProgress,
+  saveProgress,
+  toggleLessonCompleted,
+  recordQuizAttempt,
+  TOTAL_LESSONS,
+  type LearningProgress,
+  type QuizAttempt,
+} from './progress';

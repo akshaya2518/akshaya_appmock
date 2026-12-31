@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { AppText, Card, IconBadge, ScreenContainer } from '../components';
+import { AppText, Button, Card, IconBadge, ScreenContainer } from '../components';
+import { useAuth } from '../context/AuthContext';
+import { loadProgress, toggleLessonCompleted } from '../services';
 import { useTheme } from '../theme';
 
 interface Lesson {
@@ -101,8 +103,19 @@ const LESSONS: Lesson[] = [
 ];
 
 export function LearningCenterScreen() {
+  const { user } = useAuth();
   const { theme } = useTheme();
   const { colors, radii } = theme;
+  const [completed, setCompleted] = useState<string[]>([]);
+
+  useEffect(() => {
+    loadProgress(user?.uid).then((p) => setCompleted(p.completedLessons));
+  }, [user?.uid]);
+
+  const handleToggle = async (lessonId: string) => {
+    const updated = await toggleLessonCompleted(lessonId, user?.uid);
+    setCompleted(updated.completedLessons);
+  };
 
   return (
     <ScreenContainer scrollable>
@@ -167,6 +180,18 @@ export function LearningCenterScreen() {
                 </View>
               ))}
             </View>
+
+            <Button
+              title={completed.includes(item.id) ? 'Completed' : 'Mark Complete'}
+              variant={completed.includes(item.id) ? 'secondary' : 'outline'}
+              size="sm"
+              icon={
+                completed.includes(item.id)
+                  ? 'checkmark-circle'
+                  : 'checkmark-circle-outline'
+              }
+              onPress={() => handleToggle(item.id)}
+            />
           </View>
         </Card>
       ))}

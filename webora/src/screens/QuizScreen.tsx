@@ -8,9 +8,12 @@ import {
   ScreenContainer,
 } from '../components';
 import { QUIZ_QUESTIONS } from '../data/quizQuestions';
+import { useAuth } from '../context/AuthContext';
+import { recordQuizAttempt } from '../services';
 import { useTheme } from '../theme';
 
 export function QuizScreen() {
+  const { user } = useAuth();
   const { theme } = useTheme();
   const { colors, radii } = theme;
 
@@ -33,6 +36,7 @@ export function QuizScreen() {
 
   const handleNext = () => {
     if (index === total - 1) {
+      void recordQuizAttempt(score, total, user?.uid);
       setFinished(true);
       return;
     }

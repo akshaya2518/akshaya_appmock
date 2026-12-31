@@ -208,10 +208,16 @@ export function HomeScreen() {
       <AppText variant="h3">Learning Resources</AppText>
       <View style={styles.list}>
         <Card
+          title="Learning Progress Dashboard"
+          subtitle="Completed lessons, quiz scores, badges & streaks"
+          icon="stats-chart-outline"
+          variant="accent"
+          onPress={() => navigation.navigate('Progress')}
+        />
+        <Card
           title="Cybersecurity Quiz"
           subtitle="30 multiple-choice questions with instant feedback"
           icon="help-circle-outline"
-          variant="accent"
           onPress={() => navigation.navigate('Quiz')}
         />
         <Card
